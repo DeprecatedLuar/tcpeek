@@ -23,5 +23,10 @@
         devShells.default = pkgs.mkShell {
           buildInputs = [ pkgs.go ];
         };
-      });
+      }) // {
+      nixosModules.default = {
+        key = "tcpeek";
+        imports = [ (import ./nix/module.nix self) ];
+      };
+    };
 }

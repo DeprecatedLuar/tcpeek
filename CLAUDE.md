@@ -27,6 +27,8 @@ internal/
   config/            # loads TOML configs from $XDG_CONFIG_HOME/tcpeek/{IP}/{PORT}.toml
   listener/          # TCP server per IP:port, each runs in goroutine
   executor/          # runs shell commands via sh -c
+
+nix/module.nix   # NixOS module: merged listeners, one user service
 ```
 
 ## Data Flow

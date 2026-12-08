@@ -12,6 +12,19 @@ React to events from tools like [Kanata](https://github.com/jtroo/kanata) that b
 go build -o tcpeek ./cmd/tcpeek
 ```
 
+### NixOS
+
+The flake ships a NixOS module, built for [luxos](https://github.com/DeprecatedLuar/luxos) and usable on any NixOS.
+
+```nix
+imports = [ inputs.tcpeek.nixosModules.default ];
+services.tcpeek = {
+  enable = true;
+  path = [ pkgs.some-tool ];                          # commands your events call
+  listeners."127.0.0.1"."9999" = ./9999.toml;          # or an attrset: { events.nav = "..."; }
+};
+```
+
 ## Configuration
 
 Config files live at `$TCPEEK_CONFIG_DIR/{IP}/{PORT}.toml` if `TCPEEK_CONFIG_DIR` is set, otherwise `$XDG_CONFIG_HOME/tcpeek/{IP}/{PORT}.toml`, falling back to `~/.config/tcpeek/{IP}/{PORT}.toml`.
